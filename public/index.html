@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Libco - Perpustakaan Digital Modern</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class', // Mengaktifkan dark mode berdasarkan class 'dark' pada tag <html>
+        }
+        </script>
+    <script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/lottie-web/5.12.2/lottie.min.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+
+        .hover-scale {
+            transition: transform 0.3s ease;
+        }
+
+        .hover-scale:hover {
+            transform: translateY(-5px);
+        }
+
+        .wave {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            overflow: hidden;
+            line-height: 0;
+        }
+
+        .wave svg {
+            position: relative;
+            display: block;
+            width: calc(100% + 1.3px);
+            height: 80px;
+        }
+
+        .animate-float {
+            animation: float 3s ease-in-out infinite;
+        }
+
+        @keyframes float {
+
+            0%,
+            100% {
+                transform: translateY(0px);
+            }
+
+            50% {
+                transform: translateY(-20px);
+            }
+        }
+
+        .feature-card {
+            backdrop-filter: blur(10px);
+            background: rgba(255, 255, 255, 0.9);
+            transition: all 0.3s ease;
+        }
+
+        /* Dark Mode Feature Card Override */
+        .dark .feature-card {
+            background: rgba(30, 41, 59, 0.95);
+        }
+
+        .feature-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        }
+    </style>
+</head>
+
+<body x-data="{ 
+        darkMode: localStorage.getItem('darkMode') === 'true', 
+        toggleDarkMode() { 
+            this.darkMode = !this.darkMode; 
+            localStorage.setItem('darkMode', this.darkMode); 
+        } 
+    }" x-init="$watch('darkMode', val => val ? document.documentElement.classList.add('dark') : document.documentElement.classList.remove('dark')); $nextTick(() => darkMode ? document.documentElement.classList.add('dark') : document.documentElement.classList.remove('dark'))"
+    class="bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:bg-gray-900 dark:from-gray-800 dark:to-gray-900 dark:text-gray-200">
+
+    <header x-data="{ open: false }"
+        class="sticky top-0 z-50 bg-white/80 backdrop-blur-md shadow-sm dark:bg-gray-800/90 dark:shadow-lg">
+        <div class="container mx-auto px-6 lg:px-12 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-3">
+                    <img src="css/gambar/libco.png" alt="Logo Libco"
+                        class="h-20 w-auto object-contain transition-transform duration-300 hover:scale-105" />
+                </div>
+
+                <nav class="hidden md:flex items-center gap-8 text-base font-medium">
+                    <a href="#home" class="text-blue-600 hover:text-blue-700 transition font-semibold dark:text-blue-400 dark:hover:text-blue-500">Home</a>
+                    <a href="#koleksi" class="text-gray-700 hover:text-blue-600 transition dark:text-gray-300 dark:hover:text-blue-400">Koleksi Buku</a>
+                    <a href="#fitur" class="text-gray-700 hover:text-blue-600 transition dark:text-gray-300 dark:hover:text-blue-400">Fitur Unggulan</a>
+                    <a href="#tentangkami" class="text-gray-700 hover:text-blue-600 transition dark:text-gray-300 dark:hover:text-blue-400">Tentang Kami</a>
+                    <a href="#kontak" class="text-gray-700 hover:text-blue-600 transition dark:text-gray-300 dark:hover:text-blue-400">Kontak</a>
+                </nav>
+
+                <div class="flex items-center gap-4">
+                    <button @click="toggleDarkMode()"
+                        class="p-2 rounded-full text-gray-700 bg-gray-100 hover:bg-gray-200 transition dark:bg-gray-700 dark:text-gray-300 dark:hover:bg-gray-600">
+                        <svg x-show="darkMode" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z" />
+                        </svg>
+                        <svg x-show="!darkMode" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z" />
+                        </svg>
+                    </button>
+
+                    <button
+                        class="hidden md:block bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-2.5 rounded-full shadow-lg hover:shadow-xl transition transform hover:scale-105">
+                        Masuk
+                    </button>
+                </div>
+
+                <button @click="open = !open"
+                    class="md:hidden text-gray-700 p-2 rounded-lg hover:bg-gray-100 transition dark:text-gray-300 dark:hover:bg-gray-700">
+                    <svg x-show="!open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M4 6h16M4 12h16M4 18h16" />
+                    </svg>
+                    <svg x-show="open" class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+
+            <div x-show="open" x-transition:enter="transition ease-out duration-300"
+                x-transition:enter-start="opacity-0 scale-90" x-transition:enter-end="opacity-100 scale-100"
+                x-transition:leave="transition ease-in duration-200"
+                x-transition:leave-start="opacity-100 scale-100" x-transition:leave-end="opacity-0 scale-90"
+                class="md:hidden mt-4 space-y-3 bg-white border border-gray-100 rounded-lg shadow-xl p-4 dark:bg-gray-800 dark:border-gray-700">
+                <a href="#home"
+                    class="block text-gray-700 hover:text-blue-600 font-medium py-2 rounded-md transition dark:text-gray-300 dark:hover:text-blue-400">Home</a>
+                <a href="#koleksi"
+                    class="block text-gray-700 hover:text-blue-600 font-medium py-2 rounded-md transition dark:text-gray-300 dark:hover:text-blue-400">Koleksi Buku</a>
+                <a href="#fitur"
+                    class="block text-gray-700 hover:text-blue-600 font-medium py-2 rounded-md transition dark:text-gray-300 dark:hover:text-blue-400">Fitur Unggulan</a>
+                <a href="#tentangkami"
+                    class="block text-gray-700 hover:text-blue-600 font-medium py-2 rounded-md transition dark:text-gray-300 dark:hover:text-blue-400">Tentang Kami</a>
+                <a href="#kontak"
+                    class="block text-gray-700 hover:text-blue-600 font-medium py-2 rounded-md transition dark:text-gray-300 dark:hover:text-blue-400">Kontak</a>
+                <div class="pt-4 border-t border-gray-100 dark:border-gray-700">
+                    <button
+                        class="w-full bg-gradient-to-r from-blue-600 to-purple-600 text-white px-6 py-2.5 rounded-full shadow-lg hover:shadow-xl transition transform hover:scale-[1.02]">
+                        Masuk
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <section id="home" class="container mx-auto px-6 lg:px-12 py-20 lg:py-28">
+        <div class="grid lg:grid-cols-2 gap-12 items-center">
+
+            <div class="space-y-8">
+                <div
+                    class="inline-block px-4 py-2 bg-blue-100 text-blue-700 rounded-full text-sm font-semibold dark:bg-blue-900 dark:text-blue-300">
+                    🎓 Perpustakaan Digital #1 di Indonesia
+                </div>
+
+                <h1 class="text-5xl lg:text-6xl font-bold leading-tight text-gray-900 dark:text-white">
+                    Discover, Learn, Grow
+                    <span class="block mt-2">With <span
+                            class="bg-gradient-to-r from-yellow-400 to-orange-400 px-3 py-1 rounded-lg inline-block transform -rotate-1">Libco</span></span>
+                </h1>
+
+                <p class="text-xl text-gray-600 leading-relaxed dark:text-gray-400">
+                    Menghubungkanmu dengan pengetahuan, kapan saja, di mana saja.
+                    Akses ribuan buku digital dengan sekali klik.
+                </p>
+
+                <div class="flex flex-col sm:flex-row gap-4">
+                    <button
+                        class="group bg-gradient-to-r from-blue-600 to-purple-600 text-white px-8 py-4 rounded-full shadow-xl hover:shadow-2xl transition transform hover:scale-105 flex items-center justify-center gap-2 font-semibold">
+                        Daftar Sekarang
+                        <svg class="w-5 h-5 group-hover:translate-x-1 transition" fill="none" stroke="currentColor"
+                            viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                    </button>
+
+                    <button
+                        class="bg-white text-gray-700 px-8 py-4 rounded-full shadow-lg hover:shadow-xl transition transform hover:scale-105 font-semibold border-2 border-gray-200 dark:bg-gray-700 dark:text-gray-300 dark:border-gray-600">
+                        Pelajari Lebih Lanjut
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-3 gap-6 pt-8">
+                    <div>
+                        <div class="text-3xl font-bold text-blue-600 dark:text-blue-400">10K+</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">Buku Digital</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-purple-600 dark:text-purple-400">50K+</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">Pengguna Aktif</div>
+                    </div>
+                    <div>
+                        <div class="text-3xl font-bold text-orange-600 dark:text-orange-400">4.9★</div>
+                        <div class="text-sm text-gray-600 dark:text-gray-400">Rating</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative">
+                <div class="relative animate-float">
+                    <img class="scale-125 flex ml-24 mb-12" src="css/gambar/animasi1_libco.png"
+                        alt="Ilustrasi Buku Digital">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="koleksi" class="py-20 bg-white dark:bg-gray-900">
+        <div class="container mx-auto px-6 lg:px-12 text-center">
+            <h2 class="text-4xl font-bold text-gray-900 mb-4 dark:text-white">Jelajahi Dunia Pengetahuan</h2>
+            <p class="text-xl text-gray-600 max-w-3xl mx-auto dark:text-gray-400 mb-12">Temukan bacaan dari berbagai kategori, diperbarui setiap minggu. Semua bisa diakses gratis atau dengan akun premium!</p>
+
+            <div class="flex flex-wrap justify-center gap-4 mb-16">
+                <a href="#" class="px-6 py-2 rounded-full text-white bg-purple-600 hover:bg-purple-700 font-semibold transition shadow-md">Semua</a>
+                <a href="#" class="px-6 py-2 rounded-full text-gray-700 bg-gray-100 hover:bg-gray-200 font-semibold transition dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600">Teknologi</a>
+                <a href="#" class="px-6 py-2 rounded-full text-gray-700 bg-gray-100 hover:bg-gray-200 font-semibold transition dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600">Fiksi</a>
+                <a href="#" class="px-6 py-2 rounded-full text-gray-700 bg-gray-100 hover:bg-gray-200 font-semibold transition dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600">Bisnis</a>
+                <a href="#" class="px-6 py-2 rounded-full text-gray-700 bg-gray-100 hover:bg-gray-200 font-semibold transition dark:bg-gray-700 dark:text-gray-200 dark:hover:bg-gray-600">Sejarah</a>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 xl:grid-cols-6 gap-6">
+
+                <div class="flex flex-col items-center text-center p-4 bg-white rounded-xl shadow-lg hover:shadow-xl transition hover-scale dark:bg-gray-800">
+                    <img src="https://via.placeholder.com/150x220/8b5cf6/ffffff?text=Buku+A" alt="Sampul Buku A" class="w-full h-auto object-cover rounded-lg mb-3 shadow-md">
+                    <h4 class="text-md font-semibold text-gray-900 dark:text-white line-clamp-2">The Digital Fortress</h4>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Dan Brown</p>
+                    <span class="text-xs text-blue-500 font-medium mt-1">Teknologi</span>
+                </div>
+                
+                <div class="flex flex-col items-center text-center p-4 bg-white rounded-xl shadow-lg hover:shadow-xl transition hover-scale dark:bg-gray-800">
+                    <img src="https://via.placeholder.com/150x220/f97316/ffffff?text=Buku+B" alt="Sampul Buku B" class="w-full h-auto object-cover rounded-lg mb-3 shadow-md">
+                    <h4 class="text-md font-semibold text-gray-900 dark:text-white line-clamp-2">Atomic Habits</h4>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">James Clear</p>
+                    <span class="text-xs text-yellow-500 font-medium mt-1">Pengembangan Diri</span>
+                </div>
+                
+                <div class="flex flex-col items-center text-center p-4 bg-white rounded-xl shadow-lg hover:shadow-xl transition hover-scale dark:bg-gray-800">
+                    <img src="https://via.placeholder.com/150x220/10b981/ffffff?text=Buku+C" alt="Sampul Buku C" class="w-full h-auto object-cover rounded-lg mb-3 shadow-md">
+                    <h4 class="text-md font-semibold text-gray-900 dark:text-white line-clamp-2">The Lord of the Rings</h4>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">J.R.R. Tolkien</p>
+                    <span class="text-xs text-green-500 font-medium mt-1">Fiksi Fantasi</span>
+                </div>
+
+                <div class="flex flex-col items-center text-center p-4 bg-white rounded-xl shadow-lg hover:shadow-xl transition hover-scale dark:bg-gray-800">
+                    <img src="https://via.placeholder.com/150x220/ef4444/ffffff?text=Buku+D" alt="Sampul Buku D" class="w-full h-auto object-cover rounded-lg mb-3 shadow-md">
+                    <h4 class="text-md font-semibold text-gray-900 dark:text-white line-clamp-2">Sapiens: Sejarah Singkat Umat Manusia</h4>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Yuval Noah Harari</p>
+                    <span class="text-xs text-red-500 font-medium mt-1">Sejarah</span>
+                </div>
+
+                <div class="flex flex-col items-center text-center p-4 bg-white rounded-xl shadow-lg hover:shadow-xl transition hover-scale dark:bg-gray-800">
+                    <img src="https://via.placeholder.com/150x220/3b82f6/ffffff?text=Buku+E" alt="Sampul Buku E" class="w-full h-auto object-cover rounded-lg mb-3 shadow-md">
+                    <h4 class="text-md font-semibold text-gray-900 dark:text-white line-clamp-2">Zero to One</h4>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Peter Thiel</p>
+                    <span class="text-xs text-blue-500 font-medium mt-1">Bisnis</span>
+                </div>
+                
+                <div class="flex flex-col items-center text-center p-4 bg-white rounded-xl shadow-lg hover:shadow-xl transition hover-scale dark:bg-gray-800">
+                    <img src="https://via.placeholder.com/150x220/a855f7/ffffff?text=Buku+F" alt="Sampul Buku F" class="w-full h-auto object-cover rounded-lg mb-3 shadow-md">
+                    <h4 class="text-md font-semibold text-gray-900 dark:text-white line-clamp-2">Deep Work</h4>
+                    <p class="text-sm text-gray-500 dark:text-gray-400">Cal Newport</p>
+                    <span class="text-xs text-purple-500 font-medium mt-1">Pendidikan</span>
+                </div>
+                
+            </div>
+            
+            <a href="#" class="inline-block mt-16 text-lg font-semibold text-blue-600 hover:text-blue-800 transition dark:text-blue-400 dark:hover:text-blue-500">
+                Lihat Semua 10.000+ Koleksi &rarr;
+            </a>
+
+        </div>
+    </section>
+
+    <section id="fitur" class="relative py-20 bg-gradient-to-br from-blue-600 to-purple-700">
+        <div class="container mx-auto px-6 lg:px-12">
+            <div class="text-center mb-16">
+                <h2 class="text-4xl lg:text-5xl font-bold text-white mb-4">Kenapa Memilih Libco?</h2>
+                <p class="text-xl text-blue-100">Platform perpustakaan digital terlengkap dan termudah</p>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="feature-card p-8 rounded-2xl hover-scale">
+                    <div
+                        class="w-16 h-16 bg-gradient-to-br from-blue-500 to-blue-600 rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3 dark:text-white">Ribuan Buku</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Akses koleksi lebih dari 10.000 buku digital dari berbagai kategori dan
+                        genre</p>
+                </div>
+
+                <div class="feature-card p-8 rounded-2xl hover-scale">
+                    <div
+                        class="w-16 h-16 bg-gradient-to-br from-purple-500 to-purple-600 rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3 dark:text-white">24/7 Akses</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Baca kapan saja dan di mana saja, tanpa batasan waktu dan tempat</p>
+                </div>
+
+                <div class="feature-card p-8 rounded-2xl hover-scale">
+                    <div
+                        class="w-16 h-16 bg-gradient-to-br from-orange-500 to-orange-600 rounded-xl flex items-center justify-center mb-6">
+                        <svg class="w-8 h-8 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                d="M13 10V3L4 14h7v7l9-11h-7z" />
+                        </svg>
+                    </div>
+                    <h3 class="text-2xl font-bold text-gray-900 mb-3 dark:text-white">Super Cepat</h3>
+                    <p class="text-gray-600 dark:text-gray-400">Loading cepat dengan teknologi cloud terkini untuk pengalaman membaca
+                        terbaik</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="wave">
+            <svg data-name="Layer 1" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 120"
+                preserveAspectRatio="none">
+                <path
+                    d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z"
+                    fill="#f0f4ff" class="dark:fill-gray-900"></path>
+            </svg>
+        </div>
+    </section>
+
+    <section id="tentangkami" class="py-20 bg-white dark:bg-gray-900">
+        <div class="container mx-auto px-6 lg:px-12">
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+
+                <div>
+                    <span class="inline-block px-4 py-2 bg-purple-100 text-purple-700 rounded-full text-sm font-semibold mb-4 dark:bg-purple-900 dark:text-purple-300">
+                        Tentang Kami
+                    </span>
+                    <h2 class="text-4xl lg:text-5xl font-bold text-gray-900 mb-6 dark:text-white">
+                        Mewujudkan Akses Literasi Tanpa Batas
+                    </h2>
+                    <p class="text-xl text-gray-600 mb-8 dark:text-gray-400">
+                        Kami percaya bahwa ilmu pengetahuan adalah hak setiap orang. Libco didirikan dengan satu misi sederhana: **mendobrak hambatan fisik dan geografis** agar setiap individu di Indonesia dapat mengakses ribuan sumber pengetahuan hanya dengan satu sentuhan.
+                    </p>
+
+                    <div class="space-y-6">
+                        <div class="flex items-start gap-4">
+                            <div class="flex-shrink-0 w-10 h-10 bg-blue-500 rounded-full flex items-center justify-center">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" /></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 text-lg dark:text-white">Inovasi Digital</h4>
+                                <p class="text-gray-600 dark:text-gray-400">Kami terus berinovasi untuk memberikan pengalaman membaca digital terbaik, didukung teknologi cloud terkini.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="flex-shrink-0 w-10 h-10 bg-purple-500 rounded-full flex items-center justify-center">
+                                <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20h-5v-2a3 3 0 00-5.356-1.857M9 20V8a6 6 0 0112 0v12M9 20h12" /></svg>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-gray-900 text-lg dark:text-white">Kolaborasi & Kemitraan</h4>
+                                <p class="text-gray-600 dark:text-gray-400">Bekerja sama dengan penerbit ternama untuk menyediakan koleksi yang luas dan resmi.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="relative p-6 bg-gradient-to-br from-blue-100 to-indigo-100 rounded-3xl shadow-2xl dark:from-gray-700 dark:to-gray-800">
+                    <img src="css/gambar/about_us_placeholder.png" alt="Ilustrasi Misi Libco" class="rounded-2xl w-full h-auto object-cover transform rotate-3 shadow-xl">
+                    <blockquote class="mt-8 p-4 bg-white rounded-xl shadow-lg border-l-4 border-purple-500 dark:bg-gray-800 dark:text-gray-300">
+                        <p class="text-gray-700 italic dark:text-gray-300">"Literasi bukan hanya tentang membaca, tetapi tentang membuka potensi masa depan. Libco adalah kunci untuk masa depan itu."</p>
+                    </blockquote>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <section
+        class="py-20 bg-gradient-to-br from-blue-50 via-indigo-50 to-purple-50 dark:from-gray-800 dark:via-gray-800 dark:to-gray-900">
+        <div class="container mx-auto px-6 lg:px-12">
+            <div class="bg-gradient-to-r from-blue-600 to-purple-600 rounded-3xl shadow-2xl p-12 lg:p-16 text-center">
+                <h2 class="text-4xl lg:text-5xl font-bold text-white mb-6">Siap Memulai Perjalanan Membaca?</h2>
+                <p class="text-xl text-blue-100 mb-8 max-w-2xl mx-auto">Bergabunglah dengan ribuan pembaca lainnya dan
+                    nikmati pengalaman membaca digital yang luar biasa</p>
+                <button
+                    class="bg-white text-blue-600 px-10 py-4 rounded-full shadow-xl hover:shadow-2xl transition transform hover:scale-105 font-bold text-lg">
+                    Daftar Sekarang 🚀
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <footer id="kontak" class="bg-gray-900 text-gray-300 py-12">
+        <div class="container mx-auto px-6 lg:px-12">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center gap-3 mb-4">
+                        <div
+                            class="w-10 h-10 bg-gradient-to-br from-blue-600 to-purple-600 rounded-lg flex items-center justify-center">
+                            <span class="text-white font-bold text-xl">L</span>
+                        </div>
+                        <span class="text-2xl font-bold text-white">Libco</span>
+                    </div>
+                    <p class="text-gray-400">Perpustakaan digital modern untuk generasi masa depan</p>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Produk</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#koleksi" class="hover:text-white transition">Koleksi Buku</a></li>
+                        <li><a href="#fitur" class="hover:text-white transition">Layanan & Fitur</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Perusahaan</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#tentangkami" class="hover:text-white transition">Tentang Kami</a></li>
+                        <li><a href="#" class="hover:text-white transition">Blog</a></li>
+                        <li><a href="#" class="hover:text-white transition">Karir</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-white mb-4">Kontak</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="hover:text-white transition">Email</a></li>
+                        <li><a href="#" class="hover:text-white transition">Twitter</a></li>
+                        <li><a href="#" class="hover:text-white transition">Instagram</a></li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="border-t border-gray-800 mt-12 pt-8 text-center text-gray-500">
+                <p>&copy; 2024 Libco. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+
+</html>
